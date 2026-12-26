@@ -1,12 +1,12 @@
 {
   "description": "Zero-session-base",
-  "main": "./fredi.js",
+  "main": "./fred.js",
   "engines": {
     "npm": ">=9.7.2",
     "node": ">=20.0.0"
   },
   "scripts": {
-    "start": "node fredi.js"
+    "start": "node fred.js"
   },
   "author": "frediezrah",
   "license": "GPL-3.0",
