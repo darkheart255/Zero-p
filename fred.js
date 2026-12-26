@@ -52,7 +52,7 @@ const express = require('express');
   })
   app.listen(PORT, () => {
       console.log(`
-  xD xD 🚨
+  zer 🅾️
 
    Server running on http://localhost:` + PORT)
   })
