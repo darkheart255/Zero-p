@@ -1,14 +1,14 @@
 {
-  "description": "Toxic-session-base",
-  "main": "./clint.js",
+  "description": "Zero-session-base",
+  "main": "./fredi.js",
   "engines": {
     "npm": ">=9.7.2",
     "node": ">=20.0.0"
   },
   "scripts": {
-    "start": "node clint.js"
+    "start": "node fredi.js"
   },
-  "author": "xhclinton",
+  "author": "frediezrah",
   "license": "GPL-3.0",
   "dependencies": {
     "@whiskeysockets/baileys": "github:xhclintohn/Baileys#test",
