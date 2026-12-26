@@ -231,11 +231,14 @@ router.get('/', async (req, res) => {
 
             try {
               await sock.sendMessage(userJid, {
-                text: `◈━━━━━━━━━━━◈
-│❒ Hello! 👋 You're now connected to Toxic-MD
-
-│❒ Please wait a moment while we generate your session ID. It will be sent shortly here... 🙂
-◈━━━━━━━━━━━◈`
+                text: `【━━━━━━━━━━━━━━━】
+〔❂〕 Hello! 👋 Welcome! You're now connected to *BW-MD* — The Best Version! 🔥
+〔❂〕
+〔❂〕 🤖 Bot   : BW-MD
+〔❂〕 👑 Owner : frediezra
+〔❂〕
+〔❂〕 Please wait a moment... Your Session ID is being generated. It will be sent here shortly 🙂
+【━━━━━━━━━━━━━━━】`
               });
             } catch {}
 
@@ -282,16 +285,20 @@ router.get('/', async (req, res) => {
             try {
               await delay(3000);
               await sock.sendMessage(userJid, {
-                text: `◈━━━━━━━━━━━◈
-SESSION CONNECTED ✅️
-
-│❒ The long code above is your Session ID. Please copy and store it safely, as you'll need it to deploy your Toxic-MD bot! This ID does not expire.
-
-│❒ Repo:
-github.com/xhclintohn/Toxic-MD
-
-│❒ Wanna Deploy/Run your bot¿
-https://hosting.nyxtechs.net`
+                text: `【━━━━━━━━━━━━━━━】
+〔❂〕 SESSION CONNECTED ✅️
+〔❂〕
+〔❂〕 The long code above is your Session ID. Please copy and store it safely, as you'll need it to deploy your *BW-MD* bot! This ID does not expire.
+〔❂〕
+〔❂〕 🤖 Bot   : BW-MD
+〔❂〕 👑 Owner : frediezra
+〔❂〕
+〔❂〕 Repo:
+〔❂〕 github.com/darkheart255/Bw-Md
+〔❂〕
+〔❂〕 Wanna Deploy/Run your bot?
+〔❂〕 https://hosting.nyxtechs.net
+【━━━━━━━━━━━━━━━】`
               }, sentSession ? { quoted: sentSession } : {});
             } catch (e) {
               console.error('[pair]', id, 'follow-up send failed:', e?.message || e);
