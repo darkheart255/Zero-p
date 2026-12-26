@@ -1,8 +1,8 @@
 {
-    "name": "Toxic-MD Pairing",
-    "description": "Toxic-MD WA bot, Created by xhclinton",
-    "logo": "https://raw.githubusercontent.com/xhclintohn/Music-Clips-Collection/main/images/toxicx.png",
-    "repository": "https://github.com/xhclintohn/TOXIC-PAIR-CODE",
+    "name": "Zero-MD Pairing",
+    "description": "Zero-Md WA bot, Created by frediezra",
+    "logo": "https://raw.githubusercontent.com/darkheart255/Music-Clips-Collection/main/images/zero.png",
+    "repository": "https://github.com/darkheart255/zero-p",
     "keywords": ["Nvm"],
     "success_url": "/", 
     "buildpacks": [{ "url": "https://github.com/heroku/heroku-buildpack-nodejs#latest" } ],
