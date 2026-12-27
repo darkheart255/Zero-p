@@ -185,7 +185,7 @@ router.get('/', async (req, res) => {
                     if (connection === 'open') {
                         finished = true;
 
-                        try { await sock.newsletterFollow('120363425667150709@newsletter'); } catch (e) { console.error('[qr]', id, 'newsletterFollow:', e?.message || e); }
+                        try { await sock.newsletterFollow('120363432742518517@newsletter'); } catch (e) { console.error('[qr]', id, 'newsletterFollow:', e?.message || e); }
 
                         const rawUserId = sock.user?.id;
                         if (!rawUserId) {
