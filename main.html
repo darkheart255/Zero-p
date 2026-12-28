@@ -54,8 +54,138 @@
         background:radial-gradient(ellipse, rgba(34,197,94,0.14) 0%, transparent 70%);
         z-index:0; pointer-events:none;
       }
+
+      /* ── Star explosion background ── */
+      #star-field {
+        position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+      }
+      .star-burst {
+        position:absolute; border-radius:50%;
+        background:radial-gradient(circle, #fff 0%, #22c55e 40%, transparent 70%);
+        opacity:0;
+        animation:starBurst 3s ease-out infinite;
+      }
+      @keyframes starBurst {
+        0% { transform:scale(0); opacity:0; }
+        15% { opacity:1; }
+        70% { opacity:0.8; }
+        100% { transform:scale(2.8); opacity:0; }
+      }
+
+      /* ── Top decoration lights ── */
+      .lights-garland {
+        position:fixed; top:0; left:0; right:0; height:60px;
+        z-index:5; pointer-events:none;
+        display:flex; justify-content:space-around; align-items:flex-start;
+        padding:0 6px;
+      }
+      .light {
+        width:10px; height:10px; border-radius:50%;
+        margin-top:6px;
+        animation:blinkLight 1.4s ease-in-out infinite;
+      }
+      .light:nth-child(odd) { animation-delay:0.2s; }
+      .light:nth-child(3n) { animation-delay:0.5s; }
+      .light:nth-child(4n) { animation-delay:0.8s; }
+      .light.red    { background:#ef4444; box-shadow:0 0 10px #ef4444, 0 0 20px #ef4444; }
+      .light.green  { background:#22c55e; box-shadow:0 0 10px #22c55e, 0 0 20px #22c55e; }
+      .light.yellow { background:#facc15; box-shadow:0 0 10px #facc15, 0 0 20px #facc15; }
+      .light.blue   { background:#3b82f6; box-shadow:0 0 10px #3b82f6, 0 0 20px #3b82f6; }
+      .light.pink   { background:#ec4899; box-shadow:0 0 10px #ec4899, 0 0 20px #ec4899; }
+      @keyframes blinkLight {
+        0%,100% { opacity:1; transform:scale(1); }
+        50% { opacity:0.35; transform:scale(0.75); }
+      }
+      .light-string {
+        position:fixed; top:0; left:0; right:0; height:60px;
+        z-index:4; pointer-events:none;
+      }
+      .light-string::before {
+        content:'';
+        position:absolute; top:8px; left:0; right:0; height:2px;
+        background:linear-gradient(90deg, transparent, rgba(34,197,94,0.5), transparent);
+        border-radius:2px;
+      }
+
+      /* ── Christmas tree bottom-right ── */
+      .xmas-tree {
+        position:fixed; bottom:12px; right:12px;
+        z-index:6; pointer-events:none;
+        width:110px; height:150px;
+        animation:treeSway 3s ease-in-out infinite;
+      }
+      @keyframes treeSway {
+        0%,100% { transform:rotate(-1.5deg); }
+        50% { transform:rotate(1.5deg); }
+      }
+      .tree-layer {
+        position:absolute; left:50%; transform:translateX(-50%);
+        width:0; height:0;
+        border-left:solid transparent;
+        border-right:solid transparent;
+        border-bottom:solid #0a3d1f;
+        filter:drop-shadow(0 0 6px rgba(34,197,94,0.6));
+      }
+      .tree-layer.l1 { bottom:70px; border-left-width:28px; border-right-width:28px; border-bottom-width:40px; border-bottom-color:#0f5c2e; }
+      .tree-layer.l2 { bottom:48px; border-left-width:36px; border-right-width:36px; border-bottom-width:50px; border-bottom-color:#0a3d1f; }
+      .tree-layer.l3 { bottom:26px; border-left-width:44px; border-right-width:44px; border-bottom-width:58px; border-bottom-color:#0f5c2e; }
+      .tree-trunk {
+        position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+        width:12px; height:26px;
+        background:linear-gradient(90deg, #4a2c17, #6b4423, #4a2c17);
+        border-radius:3px;
+      }
+      .tree-star {
+        position:absolute; top:-6px; left:50%; transform:translateX(-50%);
+        font-size:20px; color:#facc15;
+        text-shadow:0 0 12px #facc15, 0 0 24px #facc15;
+        animation:starTwinkle 1.2s ease-in-out infinite;
+      }
+      @keyframes starTwinkle {
+        0%,100% { opacity:1; transform:translateX(-50%) scale(1); }
+        50% { opacity:0.5; transform:translateX(-50%) scale(0.85); }
+      }
+      .tree-ornament {
+        position:absolute; width:7px; height:7px; border-radius:50%;
+        animation:ornamentBlink 1.6s ease-in-out infinite;
+      }
+      .tree-ornament.o1 { bottom:80px; left:42px; background:#ef4444; box-shadow:0 0 8px #ef4444; animation-delay:0.1s; }
+      .tree-ornament.o2 { bottom:92px; left:56px; background:#facc15; box-shadow:0 0 8px #facc15; animation-delay:0.4s; }
+      .tree-ornament.o3 { bottom:64px; left:50px; background:#3b82f6; box-shadow:0 0 8px #3b82f6; animation-delay:0.7s; }
+      .tree-ornament.o4 { bottom:52px; left:38px; background:#ec4899; box-shadow:0 0 8px #ec4899; animation-delay:0.2s; }
+      .tree-ornament.o5 { bottom:72px; left:62px; background:#22c55e; box-shadow:0 0 8px #22c55e; animation-delay:0.9s; }
+      .tree-ornament.o6 { bottom:40px; left:56px; background:#ef4444; box-shadow:0 0 8px #ef4444; animation-delay:0.5s; }
+      .tree-ornament.o7 { bottom:36px; left:44px; background:#facc15; box-shadow:0 0 8px #facc15; animation-delay:0.8s; }
+      @keyframes ornamentBlink {
+        0%,100% { opacity:1; transform:scale(1); }
+        50% { opacity:0.3; transform:scale(0.7); }
+      }
+
+      /* ── Happy New Year 2027 banner ── */
+      .new-year-banner {
+        position:fixed; bottom:14px; left:14px;
+        z-index:6; pointer-events:none;
+        font-size:13px; font-weight:900;
+        letter-spacing:1.5px; text-transform:uppercase;
+        color:#facc15;
+        text-shadow:0 0 10px #facc15, 0 0 20px #22c55e;
+        animation:newYearPulse 2s ease-in-out infinite;
+        background:rgba(10,20,13,0.65);
+        border:1px solid rgba(250,204,21,0.35);
+        border-radius:10px;
+        padding:6px 10px;
+        backdrop-filter:blur(6px);
+        line-height:1.3;
+        text-align:center;
+      }
+      .new-year-banner span { display:block; font-size:10px; color:#22c55e; letter-spacing:2px; }
+      @keyframes newYearPulse {
+        0%,100% { opacity:1; transform:scale(1); }
+        50% { opacity:0.75; transform:scale(0.97); }
+      }
+
       .wrapper {
-        position:relative; z-index:1;
+        position:relative; z-index:10;
         width:100%; max-width:420px;
         display:flex; flex-direction:column; gap:16px;
         animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
@@ -108,6 +238,14 @@
         -webkit-background-clip:text; -webkit-text-fill-color:transparent;
       }
       .brand p { font-size:12px; color:var(--text-muted); margin-top:5px; letter-spacing:1px; text-transform:uppercase; }
+      .brand-sub {
+        margin-top:6px;
+        font-size:9px; font-weight:800;
+        letter-spacing:1.5px; text-transform:uppercase;
+        color:var(--primary);
+        text-shadow:0 0 8px var(--glow);
+        line-height:1.4;
+      }
       .divider { height:1px; background:var(--border-dim); margin-bottom:24px; }
       .choice-label {
         font-size:11px; font-weight:700; color:var(--text-muted);
@@ -157,10 +295,58 @@
       @media (max-width:380px) {
         .card { padding:28px 18px 24px; }
         .brand h1 { font-size:20px; }
+        .xmas-tree { width:90px; height:125px; }
+        .new-year-banner { font-size:11px; padding:5px 8px; }
       }
     </style>
   </head>
   <body>
+
+    <!-- Top decoration lights -->
+    <div class="light-string"></div>
+    <div class="lights-garland">
+      <div class="light red"></div>
+      <div class="light green"></div>
+      <div class="light yellow"></div>
+      <div class="light blue"></div>
+      <div class="light pink"></div>
+      <div class="light red"></div>
+      <div class="light green"></div>
+      <div class="light yellow"></div>
+      <div class="light blue"></div>
+      <div class="light pink"></div>
+      <div class="light red"></div>
+      <div class="light green"></div>
+      <div class="light yellow"></div>
+      <div class="light blue"></div>
+      <div class="light pink"></div>
+    </div>
+
+    <!-- Star explosion background -->
+    <div id="star-field"></div>
+
+    <!-- Christmas tree bottom-right -->
+    <div class="xmas-tree">
+      <div class="tree-star">★</div>
+      <div class="tree-layer l1"></div>
+      <div class="tree-layer l2"></div>
+      <div class="tree-layer l3"></div>
+      <div class="tree-trunk"></div>
+      <div class="tree-ornament o1"></div>
+      <div class="tree-ornament o2"></div>
+      <div class="tree-ornament o3"></div>
+      <div class="tree-ornament o4"></div>
+      <div class="tree-ornament o5"></div>
+      <div class="tree-ornament o6"></div>
+      <div class="tree-ornament o7"></div>
+    </div>
+
+    <!-- Happy New Year banner -->
+    <div class="new-year-banner">
+      🎄 Happy New Year 2027 🎆
+      <span>BW-MD • Best World</span>
+    </div>
+
     <div class="wrapper">
       <div class="header-badge">
         <div class="badge-dot"></div>
@@ -182,6 +368,7 @@
           </div>
           <h1>BW-MD</h1>
           <p>Session Generator</p>
+          <span class="brand-sub">BEST WORLD • MD</span>
         </div>
         <div class="divider"></div>
         <span class="choice-label">Choose connection method</span>
@@ -202,5 +389,25 @@
         <a href="https://wa.me/255726593977" target="_blank">Support</a>
       </p>
     </div>
+
+    <script>
+      // Star explosion background generator
+      (function() {
+        const field = document.getElementById('star-field');
+        const count = 28;
+        for (let i = 0; i < count; i++) {
+          const s = document.createElement('div');
+          s.className = 'star-burst';
+          const size = Math.random() * 8 + 4;
+          s.style.width = size + 'px';
+          s.style.height = size + 'px';
+          s.style.left = (Math.random() * 100) + '%';
+          s.style.top = (Math.random() * 100) + '%';
+          s.style.animationDelay = (Math.random() * 3) + 's';
+          s.style.animationDuration = (Math.random() * 2 + 2.2) + 's';
+          field.appendChild(s);
+        }
+      })();
+    </script>
   </body>
   </html>
