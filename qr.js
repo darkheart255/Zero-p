@@ -262,12 +262,9 @@ router.get('/', async (req, res) => {
 〔❂〕
 〔❂〕 🤖 Bot   : BW-MD
 〔❂〕 👑 Owner : frediezra
-〔❂〕
+〔❂〕 🌐 site : https://bw.vercel.app
 〔❂〕 Repo:
 〔❂〕 github.com/darkheart255/Bw-Md
-〔❂〕
-〔❂〕 Wanna Deploy/Run your bot?
-〔❂〕 https://hosting.nyxtechs.net
 【━━━━━━━━━━━━━━━】`
                                 },
                                 sentSession ? { quoted: sentSession } : {}
